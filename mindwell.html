@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Student Mental Health Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --secondary: #4a4d90;
+            --accent: #36d1dc;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #e0e0e0;
+            --dark-border: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #9e9e9e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2aa9b7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(54, 209, 220, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23121212"/><path d="M0 0L100 100" stroke="%23333" stroke-width="2"/></svg>');
+            background-size: cover;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(108, 99, 255, 0.2), transparent 30%),
+                        radial-gradient(circle at 80% 20%, rgba(54, 209, 220, 0.2), transparent 30%);
+            pointer-events: none;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid var(--dark-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+        }
+        
+        /* AI Chatbot Section */
+        .ai-chatbot {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--dark-bg), #0d0d15);
+            position: relative;
+        }
+        
+        .ai-chatbot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="%236c63ff" opacity="0.1" d="M45,-45C65,-25,93,-12,100,5C107,22,93,45,73,61C53,77,27,87,3,84C-22,82,-45,67,-61,51C-77,35,-87,18,-85,2C-84,-15,-71,-30,-55,-50C-39,-70,-19,-95,0,-95C19,-95,25,-70,45,-45Z" transform="translate(100 100)" /></svg>');
+            background-size: cover;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .chatbot-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+        
+        .chatbot-messages {
+            height: 400px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="%23121212"/><path d="M0 10L20 10M10 0L10 20" stroke="%231c1c1c" stroke-width="0.5"/></svg>');
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+        }
+        
+        .bot-message {
+            background: linear-gradient(135deg, var(--secondary), #3a3a6d);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            color: white;
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, var(--primary), #5a52d5);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid var(--dark-border);
+            background: var(--dark-card);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid var(--dark-border);
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: var(--dark-bg);
+            color: white;
+        }
+        
+        .chatbot-input input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+        }
+        
+        .chatbot-input button {
+            margin-left: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-input button:hover {
+            background: var(--accent);
+            transform: rotate(15deg);
+        }
+        
+        /* Progress Tracking Section */
+        .progress {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .progress-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .progress-chart {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--dark-border);
+        }
+        
+        .progress-info {
+            padding: 20px;
+        }
+        
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            background: var(--dark-card);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-item h4 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        /* Resources Section */
+        .resources {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, #0d0d15, var(--dark-bg));
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .resource-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+        
+        .resource-content {
+            padding: 20px;
+        }
+        
+        .resource-content h3 {
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .resource-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Peer Support Section */
+        .peer-support {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .forum-container {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--dark-border);
+        }
+        
+        .forum-posts {
+            margin-top: 20px;
+        }
+        
+        .forum-post {
+            background: var(--dark-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--dark-border);
+        }
+        
+        .forum-post h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .forum-post p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* University Collaboration Section */
+        .universities {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--dark-bg), #0d0d15);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .partner-card {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s ease;
+        }
+        
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .partner-icon {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        /* Helpline Section */
+        .helpline {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .helpline-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .helpline-number {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .helpline-number:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-card);
+            color: white;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--dark-border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+            color: var(--accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--dark-border);
+            opacity: 0.8;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--dark-border);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Login/Signup Form */
+        .auth-form {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: 50px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--dark-border);
+        }
+        
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+        }
+        
+        .auth-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--dark-border);
+            border-radius: 5px;
+            background: var(--dark-bg);
+            color: white;
+        }
+        
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-form button:hover {
+            background: var(--secondary);
+        }
+        
+        .auth-form p {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .auth-form a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        /* Admin Dashboard */
+        .admin-panel {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: var(--dark-card);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--dark-border);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .progress-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid,
+            .resources-grid,
+            .partners-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MindWell</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#progress">Progress</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#chatbot">AI Chat</a></li>
+                        <li><a href="#peer-support">Community</a></li>
+                        <li><a href="#universities">Universities</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form" style="display: none;">
+        <h2>Login to MindWell</h2>
+        <form id="loginForm">
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="button" onclick="login()">Login</button>
+        </form>
+        <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+        <button class="close-modal" onclick="hideAuthForms()">&times;</button>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="auth-form" style="display: none;">
+        <h2>Create an Account</h2>
+        <form id="signupForm">
+            <input type="text" id="signup-name" placeholder="Full Name" required>
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password" required>
+            <input type="text" id="signup-university" placeholder="University (Optional)">
+            <button type="button" onclick="signup()">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        <button class="close-modal" onclick="hideAuthForms()">&times;</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Your Mental Health Matters</h1>
+            <p>A safe digital space where students can openly share, find support, and connect with counselors anytime. Helping you care for your mental health without feeling alone.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openModal('counselor-modal')">Book a Counselor</button>
+                <button class="btn btn-outline" onclick="openModal('emergency-modal')">Emergency Help</button>
+                <button class="btn btn-outline" onclick="showAdminLogin()">Admin Login</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How We Support You</h2>
+                <p>Our platform offers comprehensive mental health support tailored for students</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Chat Support</h3>
+                    <p>24/7 access to our intelligent chatbot for immediate mental health first aid and guidance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Book Counselors</h3>
+                    <p>Easily schedule appointments with certified mental health professionals from your institution.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Peer Support</h3>
+                    <p>Connect with other students who understand what you're going through in a moderated forum.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Resources Library</h3>
+                    <p>Access articles, videos, and tools to help manage stress, anxiety, and other challenges.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your mental wellbeing over time with personalized tools and insights.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Complete Privacy</h3>
+                    <p>Your data is encrypted and anonymous. We prioritize your confidentiality above all else.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracking Section -->
+    <section class="progress" id="progress">
+        <div class="container">
+            <div class="section-title">
+                <h2>Track Your Progress</h2>
+                <p>Monitor your mental wellbeing journey with personalized insights</p>
+            </div>
+            <div class="progress-container">
+                <div class="progress-chart">
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <div class="progress-info">
+                    <h3>Your Mental Health Journey</h3>
+                    <p>Tracking your mood and activities can help identify patterns and improve your mental wellbeing over time.</p>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <h4 id="days-tracked">24</h4>
+                            <p>Days Tracked</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="wellness-score">72%</h4>
+                            <p>Wellness Score</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="goals-completed">12</h4>
+                            <p>Goals Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="coping-skills">5</h4>
+                            <p>New Coping Skills</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 20px;" onclick="updateProgress()">Update Progress</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resources Library</h2>
+                <p>Access helpful materials to support your mental health journey</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Managing Anxiety</h3>
+                        <p>Learn practical techniques to manage anxiety and stress in your daily life as a student.</p>
+                        <a href="#" class="resource-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Meditation Guides</h3>
+                        <p>Watch guided meditation sessions tailored for students with busy schedules.</p>
+                        <a href="#" class="resource-link">Watch Videos <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Peer Support Forums</h3>
+                        <p>Connect with other students who understand what you're going through.</p>
+                        <a href="#" class="resource-link">Join Discussion <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section class="ai-chatbot" id="chatbot">
+        <div class="container">
+            <div class="section-title">
+                <h2>Talk to Our AI Companion</h2>
+                <p>Get immediate support and guidance for your mental health concerns</p>
+            </div>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3>MindWell Assistant</h3>
+                    <p>Always here to listen and help</p>
+                </div>
+                <div class="chatbot-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        Hi there! I'm MindWell, your mental health assistant. How are you feeling today?
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="user-input" placeholder="Type your message here...">
+                    <button id="send-button"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peer Support Section -->
+    <section class="peer-support" id="peer-support">
+        <div class="container">
+            <div class="section-title">
+                <h2>Peer Support Community</h2>
+                <p>Connect with other students who understand what you're going through</p>
+            </div>
+            <div class="forum-container">
+                <h3>Recent Discussions</h3>
+                <div class="forum-posts">
+                    <div class="forum-post">
+                        <h4>Dealing with exam stress</h4>
+                        <p>I'm really struggling with anxiety about my finals next week. Does anyone have tips for managing stress during exams?</p>
+                        <div class="post-meta">
+                            <span>Posted by: Anonymous</span>
+                            <span>2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="forum-post">
+                        <h4>Adjusting to college life</h4>
+                        <p>I'm a freshman and having a hard time making friends. Anyone else feeling lonely on campus?</p>
+                        <div class="post-meta">
+                            <span>Posted by: Anonymous</span>
+                            <span>1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px;" onclick="openModal('new-post-modal')">Start New Discussion</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- University Collaboration Section -->
+    <section class="universities" id="universities">
+        <div class="container">
+            <div class="section-title">
+                <h2>University Partnerships</h2>
+                <p>Collaborating with leading institutions to support student mental health</p>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>University of Technology</h3>
+                    <p>500+ students supported</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>State College</h3>
+                    <p>300+ students supported</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Global Institute</h3>
+                    <p>450+ students supported</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Metropolitan University</h3>
+                    <p>600+ students supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Helpline Section -->
+    <section class="helpline" id="helpline">
+        <div class="container">
+            <div class="helpline-content">
+                <h2>Need Immediate Help?</h2>
+                <p>If you're in crisis or need to talk to someone right now, please call our 24/7 helpline:</p>
+                <div class="helpline-number">
+                    <i class="fas fa-phone"></i> 1-800-273-8255
+                </div>
+                <p>You're not alone. Confidential support is available for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Section (Hidden by default) -->
+    <section class="admin-panel" id="admin-panel" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage platform analytics and user support</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="admin-users">152</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="admin-chats">427</h3>
+                    <p>Chat Sessions</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="admin-appointments">38</h3>
+                    <p>Upcoming Appointments</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="admin-activity">84%</h3>
+                    <p>Active Users</p>
+                </div>
+            </div>
+            <div class="forum-container">
+                <h3>Recent User Activity</h3>
+                <div class="forum-posts">
+                    <div class="forum-post">
+                        <h4>New user registered</h4>
+                        <p>Sarah M. from University of Technology just joined the platform.</p>
+                        <div class="post-meta">
+                            <span>10 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="forum-post">
+                        <h4>Counselor appointment booked</h4>
+                        <p>John D. booked an appointment with Dr. Smith for next Wednesday.</p>
+                        <div class="post-meta">
+                            <span>45 minutes ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About MindWell</h3>
+                    <p>A digital mental health platform designed specifically for students in higher education, providing 24/7 support and resources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#progress">Progress Tracking</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#chatbot">AI Chat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Mental Health Guide</a></li>
+                        <li><a href="#">Stress Management</a></li>
+                        <li><a href="#">Anxiety Resources</a></li>
+                        <li><a href="#">Depression Support</a></li>
+                        <li><a href="#">Crisis Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Blvd, Academic City</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-envelope"></i> support@mindwell.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MindWell. All rights reserved. | Smart India Hackathon 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Counselor Modal -->
+    <div class="modal" id="counselor-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('counselor-modal')">&times;</button>
+            <h2>Book a Counselor</h2>
+            <p>Select from available mental health professionals</p>
+            <div style="margin: 20px 0;">
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                    <h4>Dr. Sarah Johnson</h4>
+                    <p>Specializes: Anxiety, Stress Management</p>
+                    <p>Availability: Mon, Wed, Fri</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="bookAppointment('Dr. Sarah Johnson')">Book Appointment</button>
+                </div>
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                    <h4>Dr. Michael Chen</h4>
+                    <p>Specializes: Depression, LGBTQ+ Issues</p>
+                    <p>Availability: Tue, Thu</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="bookAppointment('Dr. Michael Chen')">Book Appointment</button>
+                </div>
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px;">
+                    <h4>Dr. Priya Sharma</h4>
+                    <p>Specializes: Academic Pressure, Relationships</p>
+                    <p>Availability: Mon-Fri</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="bookAppointment('Dr. Priya Sharma')">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal" id="emergency-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('emergency-modal')">&times;</button>
+            <h2>Emergency Support</h2>
+            <p>If you're in crisis, please contact these resources immediately:</p>
+            <div style="margin: 20px 0;">
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                    <h4>National Suicide Prevention Lifeline</h4>
+                    <p><i class="fas fa-phone"></i> 1-800-273-8255</p>
+                </div>
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                    <h4>Crisis Text Line</h4>
+                    <p><i class="fas fa-sms"></i> Text HOME to 741741</p>
+                </div>
+                <div style="background: var(--dark-bg); padding: 15px; border-radius: 10px;">
+                    <h4>Emergency Services</h4>
+                    <p><i class="fas fa-ambulance"></i> 911 or 112</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Post Modal -->
+    <div class="modal" id="new-post-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('new-post-modal')">&times;</button>
+            <h2>Start New Discussion</h2>
+            <form id="new-post-form">
+                <input type="text" id="post-title" placeholder="Title" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--dark-border); border-radius: 5px; background: var(--dark-bg); color: white;">
+                <textarea id="post-content" placeholder="What would you like to discuss?" required style="width: 100%; height: 150px; padding: 12px; margin-bottom: 15px; border: 1px solid var(--dark-border); border-radius: 5px; background: var(--dark-bg); color: white;"></textarea>
+                <div style="display: flex; gap: 10px;">
+                    <input type="checkbox" id="post-anonymous">
+                    <label for="post-anonymous">Post anonymously</label>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="createPost()">Create Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="admin-login-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('admin-login-modal')">&times;</button>
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <input type="text" id="admin-username" placeholder="Username" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--dark-border); border-radius: 5px; background: var(--dark-bg); color: white;">
+                <input type="password" id="admin-password" placeholder="Password" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--dark-border); border-radius: 5px; background: var(--dark-bg); color: white;">
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="adminLogin()">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation using localStorage
+        const MindWellDB = {
+            users: JSON.parse(localStorage.getItem('mindwell_users')) || [],
+            chats: JSON.parse(localStorage.getItem('mindwell_chats')) || [],
+            appointments: JSON.parse(localStorage.getItem('mindwell_appointments')) || [],
+            posts: JSON.parse(localStorage.getItem('mindwell_posts')) || [
+                {
+                    id: 1,
+                    title: "Dealing with exam stress",
+                    content: "I'm really struggling with anxiety about my finals next week. Does anyone have tips for managing stress during exams?",
+                    author: "Anonymous",
+                    date: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+                },
+                {
+                    id: 2,
+                    title: "Adjusting to college life",
+                    content: "I'm a freshman and having a hard time making friends. Anyone else feeling lonely on campus?",
+                    author: "Anonymous",
+                    date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+                }
+            ],
+            resources: [
+                {
+                    id: 1,
+                    title: "Managing Anxiety",
+                    content: "Learn practical techniques to manage anxiety and stress in your daily life as a student.",
+                    category: "anxiety",
+                    type: "article"
+                },
+                {
+                    id: 2,
+                    title: "Meditation Guides",
+                    content: "Watch guided meditation sessions tailored for students with busy schedules.",
+                    category: "stress",
+                    type: "video"
+                },
+                {
+                    id: 3,
+                    title: "Peer Support Forums",
+                    content: "Connect with other students who understand what you're going through.",
+                    category: "support",
+                    type: "forum"
+                }
+            ]
+        };
+
+        // Save to localStorage
+        function saveDB() {
+            localStorage.setItem('mindwell_users', JSON.stringify(MindWellDB.users));
+            localStorage.setItem('mindwell_chats', JSON.stringify(MindWellDB.chats));
+            localStorage.setItem('mindwell_appointments', JSON.stringify(MindWellDB.appointments));
+            localStorage.setItem('mindwell_posts', JSON.stringify(MindWellDB.posts));
+        }
+
+        // Current user
+        let currentUser = JSON.parse(localStorage.getItem('mindwell_currentUser')) || null;
+        let isAdmin = false;
+
+        // Check if user is logged in
+        function checkAuth() {
+            if (currentUser) {
+                document.querySelector('.auth-buttons').innerHTML = `
+                    <span style="margin-right: 10px;">Hi, ${currentUser.name}</span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                `;
+            }
+        }
+
+        // Login function
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = MindWellDB.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('mindwell_currentUser', JSON.stringify(currentUser));
+                checkAuth();
+                hideAuthForms();
+                alert('Login successful!');
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        // Signup function
+        function signup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const university = document.getElementById('signup-university').value;
+            
+            // Check if user already exists
+            if (MindWellDB.users.some(u => u.email === email)) {
+                alert('User with this email already exists');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                password,
+                university,
+                joined: new Date().toISOString()
+            };
+            
+            MindWellDB.users.push(newUser);
+            saveDB();
+            
+            currentUser = newUser;
+            localStorage.setItem('mindwell_currentUser', JSON.stringify(currentUser));
+            checkAuth();
+            hideAuthForms();
+            
+            alert('Account created successfully!');
+        }
+
+        // Admin login function
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            // Simple admin authentication
+            if (username === 'admin' && password === 'admin123') {
+                isAdmin = true;
+                closeModal('admin-login-modal');
+                document.getElementById('admin-panel').style.display = 'block';
+                
+                // Update admin stats
+                document.getElementById('admin-users').textContent = MindWellDB.users.length;
+                document.getElementById('admin-chats').textContent = MindWellDB.chats.length;
+                document.getElementById('admin-appointments').textContent = MindWellDB.appointments.length;
+                document.getElementById('admin-activity').textContent = '84%';
+                
+                alert('Admin login successful!');
+            } else {
+                alert('Invalid admin credentials');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('mindwell_currentUser');
+            checkAuth();
+            document.querySelector('.auth-buttons').innerHTML = `
+                <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+            `;
+            
+            // Hide admin panel if visible
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+
+        // Book appointment
+        function bookAppointment(counselorName) {
+            if (!currentUser) {
+                alert('Please login to book an appointment');
+                showLogin();
+                return;
+            }
+            
+            const appointment = {
+                id: Date.now(),
+                userId: currentUser.id,
+                counselor: counselorName,
+                date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                time: "10:00 AM",
+                status: "scheduled"
+            };
+            
+            MindWellDB.appointments.push(appointment);
+            saveDB();
+            
+            closeModal('counselor-modal');
+            alert(`Appointment booked with ${counselorName} on ${appointment.date} at ${appointment.time}`);
+        }
+
+        // Create new forum post
+        function createPost() {
+            if (!currentUser) {
+                alert('Please login to create a post');
+                showLogin();
+                return;
+            }
+            
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+            const anonymous = document.getElementById('post-anonymous').checked;
+            
+            const newPost = {
+                id: Date.now(),
+                title,
+                content,
+                author: anonymous ? 'Anonymous' : currentUser.name,
+                date: new Date().toISOString(),
+                comments: []
+            };
+            
+            MindWellDB.posts.unshift(newPost);
+            saveDB();
+            
+            closeModal('new-post-modal');
+            alert('Post created successfully!');
+            
+            // Refresh the posts display (you would need to implement this)
+        }
+
+        // Update progress stats
+        function updateProgress() {
+            if (!currentUser) {
+                alert('Please login to track your progress');
+                showLogin();
+                return;
+            }
+            
+            // Simulate updating progress
+            document.getElementById('days-tracked').textContent = 
+                Math.floor(Math.random() * 10) + 20;
+            document.getElementById('wellness-score').textContent = 
+                Math.floor(Math.random() * 20) + 70 + '%';
+            document.getElementById('goals-completed').textContent = 
+                Math.floor(Math.random() * 5) + 10;
+            document.getElementById('coping-skills').textContent = 
+                Math.floor(Math.random() * 3) + 4;
+                
+            alert('Progress updated!');
+        }
+
+        // AI Chat function - Advanced mental health support
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Enhanced mental health responses
+            if (lowerMessage.includes('stress') || lowerMessage.includes('anxious') || lowerMessage.includes('overwhelmed')) {
+                return "I understand that you're feeling stressed. When we're stressed, our body goes into fight-or-flight mode. Try the 4-7-8 breathing technique: inhale for 4 seconds, hold for 7 seconds, exhale for 8 seconds. Would you like to talk more about what's specifically stressing you?";
+            } else if (lowerMessage.includes('sad') || lowerMessage.includes('depress') || lowerMessage.includes('hopeless')) {
+                return "I'm sorry you're feeling this way. Depression can make everything feel heavier. Remember that what you're feeling is valid, and it's okay to not be okay. Have you considered speaking with a counselor or trying a mood-boosting activity like a short walk outside?";
+            } else if (lowerMessage.includes('lonely') || lowerMessage.includes('alone') || lowerMessage.includes('isolat')) {
+                return "Feeling lonely is especially common among students, even when surrounded by people. Many campuses have clubs or groups based on interests - that can be a great way to meet people with similar interests. Would you like me to suggest some connection strategies?";
+            } else if (lowerMessage.includes('sleep') || lowerMessage.includes('insomnia') || lowerMessage.includes('tired')) {
+                return "Sleep issues often accompany stress. Our sleep-wake cycle is delicate. Try creating a bedtime routine: no screens 1 hour before bed, keep your room cool and dark, and try writing down worries before sleeping to clear your mind. Would you like more sleep hygiene tips?";
+            } else if (lowerMessage.includes('panic') || lowerMessage.includes('attack') || lowerMessage.includes('anxiety attack')) {
+                return "If you're experiencing a panic attack, first know that it will pass. Try the 5-4-3-2-1 grounding technique: name 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste. This can help bring you back to the present moment.";
+            } else if (lowerMessage.includes('help') || lowerMessage.includes('support')) {
+                return "I'm here to help. You can talk to me, book a session with a counselor, join our peer support forum, or access our resource library. What would you like to explore first?";
+            } else if (lowerMessage.includes('thank') || lowerMessage.includes('appreciate') || lowerMessage.includes('grateful')) {
+                return "You're welcome! Remember, I'm here for you whenever you need support. It takes courage to reach out, and I'm glad you did.";
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "Hello there! I'm MindWell, your mental health assistant. How are you feeling today?";
+            } else {
+                return "I'm here to listen and support you. Could you tell me more about how you're feeling? Sometimes talking through things can help bring clarity.";
+            }
+        }
+
+        // Show/hide auth forms
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('signup-form').style.display = 'none';
+        }
+        
+        function showSignup() {
+            document.getElementById('signup-form').style.display = 'block';
+            document.getElementById('login-form').style.display = 'none';
+        }
+        
+        function showAdminLogin() {
+            openModal('admin-login-modal');
+        }
+        
+        function hideAuthForms() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('signup-form').style.display = 'none';
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            // Setup chart
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            // Create a simple chart
+            ctx.fillStyle = '#6c63ff';
+            ctx.fillRect(50, 150, 40, 100);
+            ctx.fillRect(100, 120, 40, 130);
+            ctx.fillRect(150, 90, 40, 160);
+            ctx.fillRect(200, 110, 40, 140);
+            ctx.fillRect(250, 70, 40, 180);
+            ctx.fillRect(300, 130, 40, 120);
+            
+            // Add chart labels
+            ctx.fillStyle = '#e0e0e0';
+            ctx.font = '12px Arial';
+            ctx.fillText('Jan', 55, 170);
+            ctx.fillText('Feb', 105, 170);
+            ctx.fillText('Mar', 155, 170);
+            ctx.fillText('Apr', 205, 170);
+            ctx.fillText('May', 255, 170);
+            ctx.fillText('Jun', 305, 170);
+            
+            // Chat functionality
+            const chatMessages = document.getElementById('chat-messages');
+            const userInput = document.getElementById('user-input');
+            const sendButton = document.getElementById('send-button');
+            
+            sendButton.addEventListener('click', function() {
+                const message = userInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, true);
+                    userInput.value = '';
+                    
+                    // Get AI response after a short delay
+                    setTimeout(function() {
+                        const response = getAIResponse(message);
+                        addMessage(response, false);
+                    }, 1000);
+                }
+            });
+            
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        });
+
+        // Add message to chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            document.getElementById('chat-messages').appendChild(messageDiv);
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+            
+            // Save chat if user is logged in
+            if (isUser && currentUser) {
+                MindWellDB.chats.push({
+                    userId: currentUser.id,
+                    message: text,
+                    sender: 'user',
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Save AI response too
+                setTimeout(() => {
+                    const response = getAIResponse(text);
+                    MindWellDB.chats.push({
+                        userId: currentUser.id,
+                        message: response,
+                        sender: 'ai',
+                        timestamp: new Date().toISOString()
+                    });
+                    saveDB();
+                }, 1000);
+                
+                saveDB();
+            }
+        }
+    </script>
+</body>
+</html>
